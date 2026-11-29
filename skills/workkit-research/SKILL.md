@@ -1,7 +1,7 @@
 ---
 name: "workkit-research"
 description: 工作工具，依據使用者提供的資訊進行技術調研
-tools: Read, Write, Bash, AskUserQuestion
+allowed-tools: Read, Write, WebSearch, WebFetch, AskUserQuestion, Bash(docker info *), Bash(docker build *), Bash(docker run --rm --network none *)
 user-invocable: true
 disable-model-invocation: false
 ---
@@ -66,9 +66,9 @@ $ARGUMENTS
   - 若 {{RESEARCH_EXAMPLE_LANG}} 不為空 → 以 {{RESEARCH_EXAMPLE_LANG}} 指定的程式語言與資訊 ( 如版本、框架、函式庫 ) 撰寫範例程式，展示該原則如何運作。
     + 詢問使用者 **使用邏輯檢查** 還是 **驗證範例程式檢查**
       - 若為 **使用邏輯檢查** → 對於範例程式僅用邏輯檢查
-      - 若未 **驗證範例程式檢查** → 依據 2.1 節細則執行
+      - 若為 **驗證範例程式檢查** → 依據 2.1 節細則執行
   - 若 {{RESEARCH_EXAMPLE_LANG}} 為空 → 無需設計範例，並於步驟 3 刪除 **EXAMPLE** 區塊。
-+ 對於治理日期：`RATIFICATION_DATE` 為原始通過日期 ( 如果未知，請詢問或標記為待辦事項 )，`LAST_AMENDED_DATE` 為當前日期 ( 果進行了更改 )，否則保留先前的日期。
++ 對於治理日期：`RATIFICATION_DATE` 為原始通過日期 ( 如果未知，請詢問或標記為待辦事項 )，`LAST_AMENDED_DATE` 為當前日期 ( 如果進行了更改 )，否則保留先前的日期。
 + `CONSTITUTION_VERSION` 必須依照語意版本控制規則遞增：
   - 主要版本：治理與原則發生不可兼容或重新定義的變更。
   - 次要版本：新增了原則或章節，亦或大幅擴展與補充了具體的指導方針。
