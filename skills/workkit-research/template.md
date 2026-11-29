@@ -1,9 +1,9 @@
 # Research : [RESEARCH_TOPIC]
 <!-- Example: IPC-for-python、網際網路服務回應結構 -->
 <!--
-# 調研描述
-[${ARGUMENTS}]
-# 驗證與檢測
+# Research information
+
++ prompt path : [${RESEARCH_PROMPT_PATH} but not include ${CLAUDE_PROJECT_DIR} path]
 + verify program path : [${RESEARCH_VERIFY_DIR} but not include ${CLAUDE_PROJECT_DIR} path]
 -->
 

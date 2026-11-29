@@ -34,6 +34,12 @@ $ARGUMENTS
 + [RESEARCH_DESC_REQ 的內容]
 ```
 
++ RESEARCH_SKILL_NAME : `${CLAUDE_SKILL_DIR}` 的最後一層目錄名稱，轉為小寫，`a-z`、`0-9` 以外的字元改為 `-`，並去除首尾的 `-`
++ RESEARCH_CACHE_HASH : 正規化後的 {{RESEARCH_DOCUMENT_PATH}} 以 UTF-8 ( 無 BOM、無結尾換行 ) 計算的 MD5 小寫十六進位字串
++ RESEARCH_CACHE_DIR : `${CLAUDE_PROJECT_DIR}/.claude/cache/{{RESEARCH_SKILL_NAME}}/{{RESEARCH_CACHE_HASH}}`，路徑分隔符號統一為 `/`
+  - RESEARCH_PROMPT_PATH : `{{RESEARCH_CACHE_DIR}}/prompt.md`，存放本次的完整輸入 {{ARGUMENTS}}
+  - RESEARCH_VERIFY_DIR : `{{RESEARCH_CACHE_DIR}}/verify`，存放驗證範例程式 ( 見 2.1 節 )
+
 ---
 
 
@@ -60,7 +66,7 @@ $ARGUMENTS
 
 ### 1. 載入樣板
 
-+ RESEARCH_TEMPLATE_PATH : `${CLAUDE_SKILL_DIR}/research-template.md`
++ RESEARCH_TEMPLATE_PATH : `${CLAUDE_SKILL_DIR}/template.md`
 + 讀取樣板檔案 `{{RESEARCH_TEMPLATE_PATH}}`。
   - 辨識所有形如 `[ALL_CAPS_IDENTIFIER]` 的預留符標記。
   - **重要提示**：每個原則對應一個研究子項目。範本只示範 1 個章節與 2 個原則，實際的章節與原則數量依 {{RESEARCH_DESC}} 增減。
@@ -88,15 +94,13 @@ $ARGUMENTS
 
 ### 2.1 驗證範例程式 ( 僅於 RESEARCH_VERIFY_MODE 為 **驗證範例程式檢查** 時執行 )
 
-+ RESEARCH_SKILL_NAME : `${CLAUDE_SKILL_DIR}` 的最後一層目錄名稱，轉為小寫，`a-z`、`0-9` 以外的字元改為 `-`，並去除首尾的 `-`
-+ RESEARCH_VERIFY_HASH : 正規化後的 {{RESEARCH_DOCUMENT_PATH}} 以 UTF-8 ( 無 BOM、無結尾換行 ) 計算的 MD5 小寫十六進位字串
-+ RESEARCH_VERIFY_DIR : `${CLAUDE_PROJECT_DIR}/.claude/verify/{{RESEARCH_VERIFY_HASH}}`，路徑分隔符號統一為 `/`
++ {{RESEARCH_VERIFY_DIR}} 存放以下檔案：
   - `meta.json`：研究項目、輸出文件、程式語言、映像檔名稱、驗證方式、驗證日期
   - `Dockerfile`：鎖定基底映像檔版本，於建置階段安裝相依套件，以 `WORKDIR /work` 與 `CMD` 執行驗證程式
   - `.dockerignore`：排除 `out/`
   - `src/`：各原則的範例程式與驗證程式，驗證程式以結束碼表示成敗
   - `out/`：執行紀錄，不納入版本控制
-+ RESEARCH_VERIFY_IMAGE : `{{RESEARCH_SKILL_NAME}}:{{RESEARCH_VERIFY_HASH}}`
++ RESEARCH_VERIFY_IMAGE : `{{RESEARCH_SKILL_NAME}}:{{RESEARCH_CACHE_HASH}}`
 + 偵測容器服務 ( 於步驟 0 執行 )：`docker info` 結束碼為 0，且 OSType 為 `linux`
   - 未安裝、服務未啟動、無權限 → 說明原因，詢問使用者是否啟動後重試；使用者拒絕 → RESEARCH_VERIFY_MODE 改為 **使用邏輯檢查**
 + 建置：`docker build -t {{RESEARCH_VERIFY_IMAGE}} "{{RESEARCH_VERIFY_DIR}}"`
@@ -122,6 +126,7 @@ $ARGUMENTS
 
 ### 4. 輸出樣板內容
 
++ 將完整輸入 {{ARGUMENTS}} 原樣寫入 `{{RESEARCH_PROMPT_PATH}}`，覆蓋原本內容。
 + 若 `{{RESEARCH_DOCUMENT_FOLDER}}` 目錄不存在 → 以寫入工具建立 `{{RESEARCH_DOCUMENT_FOLDER}}` 目錄
 + 將完成的樣板內容寫回 `{{RESEARCH_DOCUMENT_PATH}}`，覆蓋原本內容。
 
