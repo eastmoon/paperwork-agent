@@ -1,6 +1,6 @@
 ## 繪製關聯圖
 
-使用 `/workkit-relationship-diagram`，並於對話提供關聯圖描述
+使用 `/workkit-create-relationship-diagram`，並於對話提供關聯圖描述
 
 + 雙向圖
 ```
