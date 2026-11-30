@@ -1,5 +1,5 @@
 ---
-name: "workkit-relationship-diagram"
+name: "workkit-create-relationship-diagram"
 description: 工作工具，依據使用者對話內容繪製手繪風格關聯圖
 user-invocable: true
 disable-model-invocation: false
