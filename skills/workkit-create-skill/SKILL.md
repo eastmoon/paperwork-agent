@@ -17,7 +17,7 @@ $ARGUMENTS
   - 若 {{SKILL_NAME}} 為空 → 停止進程 → 列印 `⛔ 技能名稱未被指定。`
   - 轉為小寫，`a-z`、`0-9` 以外的字元改為 `-`，連續的 `-` 合併為一個，並去除首尾的 `-`
   - 若 {{SKILL_NAME}} 超過 64 字元 → 停止進程 → 列印 `⛔ 技能名稱超過 64 字元。`
-+ SKILL_TYPE : 為 {{ARGUMENTS}} 中的 **技能類型**，可為 `generate`、`review`、`inspect`
++ SKILL_TYPE : 為 {{ARGUMENTS}} 中的 **技能類型**，可為 `generate`、`review`、`inspect`、`create`
   - 若 {{SKILL_TYPE}} 不為空且不在上述範圍 → 停止進程 → 列印 `⛔ 技能類型不支援。`
   - 若 {{SKILL_TYPE}} 為空 → 於步驟 0 確認
 + SKILL_DESC_FILE : 為 {{ARGUMENTS}} 中的 **描述文件** 路徑
@@ -68,13 +68,14 @@ $ARGUMENTS
   - `generate` : 依輸入產生新文件或覆寫輸出文件
   - `review` : 依審查規則修正指定文件，修正結果先寫入快取，完成審查後覆寫原始文件
   - `inspect` : 依檢核清單檢視指定文件並產出檢核結果，不修改文件
+  - `create` : 依技能描述的邏輯執行步驟產出內容，不使用固定樣板與規則文件，依需要附帶參考內容
 
 ---
 
 ### 1. 載入慣例與原型
 
 + 讀取慣例 `{{SKILL_CONVENTIONS_PATH}}`。
-+ 列出並讀取 `{{SKILL_TEMPLATE_DIR}}` 內的所有檔案。
++ 列出並讀取 `{{SKILL_TEMPLATE_DIR}}` 內的所有檔案 ( 含子目錄 )。
   - 辨識慣例第 4.2 節的原型專用標記：`XXX_` 變數前綴、`{%ALL_CAPS_IDENTIFIER%}` 原型預留符、`<!-- 生成： -->` 生成指引、`<!-- 生成條件： -->` 條件區塊。
 + 若 `{{SKILL_DIR}}/SKILL.md` 已存在 → 詢問使用者 **更新既有技能** 還是 **停止**
   - 選擇停止 → 停止進程 → 列印 `⛔ 技能已存在，未進行變更。`
@@ -93,8 +94,11 @@ $ARGUMENTS
 + SKILL_PREFIX : 依慣例第 4.1 節決定的技能變數前綴
 + SKILL_CACHE_MODE : 依慣例第 7.1 節決定是否加入快取目錄，值為 **加入** 或 **不加入**
   - {{SKILL_TYPE}} 為 `review` → **加入**
-  - 技能操作會產生程式碼或大量讀取 → 詢問使用者是否於 `.claude/cache/{{SKILL_NAME}}` 建立快取目錄
+  - 技能操作會產生程式碼或大量讀取 ( 定義見慣例 7.1 ) → 詢問使用者是否於 `.claude/cache/{{SKILL_NAME}}` 建立快取目錄
   - 其餘情況 → **不加入**
++ {{SKILL_TYPE}} 為 `create` 時：
+  - 由 {{SKILL_DESC}} 整理產出內容必須符合的原則，以及執行邏輯 ( 步驟順序、每個步驟依據的原則與產出 )
+  - 依慣例 7.7 判斷是否加入參考內容；加入時規劃各參考檔案的主題、內容範圍與讀取時機
 + 其他需求項目 ( 慣例 7.2 依目標區分快取、7.3 互動確認、7.4 驗證程式、7.5 版本治理、7.6 內附審查規則 ) 僅於 {{SKILL_DESC}} 提出時加入。
 + 若 {{SKILL_DESC}} 不足以決定必填欄位、輸出位置或步驟順序 → 詢問使用者，不自行補足。
 
@@ -112,6 +116,7 @@ $ARGUMENTS
 + generate 型：依 {{SKILL_DESC}} 的輸出設計 `template.md`，章節以 `[ALL_CAPS_IDENTIFIER]` 預留符表示，可保留 `<!-- Example: -->`、`<!-- Condition: -->` 註解供執行時參考。
 + review 型：加入內附審查規則 ( 慣例 7.6 ) 時，依 {{SKILL_DESC}} 撰寫 `rules.md`；未加入時不產出 `rules.md`。
 + inspect 型：依 {{SKILL_DESC}} 撰寫 `checklist.md`，每條為可判定的檢核項目。
++ create 型：依步驟 2 的規劃撰寫參考內容 ( 慣例 7.7 )；SKILL.md 只保留原則摘要、執行邏輯與參考內容的讀取時機，不產出 `template.md`、`rules.md`、`checklist.md`。
 + `README.md`：呼叫範例的欄位與 `## 輸入` 一致，並附至少一個使用範例。
 
 ---
