@@ -1,9 +1,18 @@
 ---
 name: "workkit-research"
 description: 工作工具，依據使用者提供的資訊進行技術調研
-allowed-tools: Read, Write, WebSearch, WebFetch, AskUserQuestion, Bash(docker info *), Bash(docker build *), Bash(docker run --rm --network none *)
+allowed-tools: Read, Write, WebSearch, WebFetch, AskUserQuestion, Bash(printf *), Bash(md5sum *), Bash(docker info *), Bash(docker build *), Bash(docker run --rm --network none *)
 user-invocable: true
 disable-model-invocation: false
+---
+
+## 規範
+
++ RESEARCH_GUARD_PATH : `${CLAUDE_PLUGIN_ROOT}/rules/reduce-hallucination-for-research.md`，插件提供的研究版防幻覺規範
++ 執行任何步驟前，**必須** 讀取 `{{RESEARCH_GUARD_PATH}}`，並於整個執行過程嚴格遵守。
+  - 若 `{{RESEARCH_GUARD_PATH}}` 不存在 → 停止進程 → 列印 `⛔ 防幻覺規範不存在。`
++ 防幻覺規範與本技能其他內容衝突時，以防幻覺規範為準。
+
 ---
 
 ## 輸入
@@ -36,8 +45,10 @@ $ARGUMENTS
 
 + RESEARCH_SKILL_NAME : `${CLAUDE_SKILL_DIR}` 的最後一層目錄名稱，轉為小寫，`a-z`、`0-9` 以外的字元改為 `-`，並去除首尾的 `-`
 + RESEARCH_CACHE_HASH : 正規化後的 {{RESEARCH_DOCUMENT_PATH}} 以 UTF-8 ( 無 BOM、無結尾換行 ) 計算的 MD5 小寫十六進位字串
+  - 以指令 `printf '%s' "{{RESEARCH_DOCUMENT_PATH}}" | md5sum -` 計算，取輸出的第一欄；不得自行推算
 + RESEARCH_CACHE_DIR : `${CLAUDE_PROJECT_DIR}/.claude/cache/{{RESEARCH_SKILL_NAME}}/{{RESEARCH_CACHE_HASH}}`，路徑分隔符號統一為 `/`
   - RESEARCH_PROMPT_PATH : `{{RESEARCH_CACHE_DIR}}/prompt.md`，存放本次的完整輸入 {{ARGUMENTS}}
+  - RESEARCH_SEARCH_LOG_PATH : `{{RESEARCH_CACHE_DIR}}/search-log.md`，存放本次的搜尋紀錄 ( 格式見防幻覺規範的檔案存取規範 )
   - RESEARCH_VERIFY_DIR : `{{RESEARCH_CACHE_DIR}}/verify`，存放驗證範例程式 ( 見 2.1 節 )
 
 ---
@@ -53,7 +64,9 @@ $ARGUMENTS
 + 根據描述搜尋網路資訊與文獻
 + 基於蒐集的內容彙整報告
   - 報告內容適用於闡述項目描述
-  - 若彙整內容有來源文獻，應於章節中添加 **文獻** 子章節，並用 **[文獻標題](文獻連結)** 格式列舉
+  - 引用搜尋所得資料的事實，於句末以 `[n]` 標註來源；n 為所屬 `##` 章節 **文獻** 子章節的編號
+  - 每個 `##` 章節添加 **文獻** 子章節，以 `n. [文獻標題](文獻連結)` 格式列舉該章節引用的來源
++ 步驟中「詢問使用者」一律以 `AskUserQuestion` 進行
 
 ---
 
@@ -72,6 +85,7 @@ $ARGUMENTS
   - **重要提示**：每個原則對應一個研究子項目。範本只示範 1 個章節與 2 個原則，實際的章節與原則數量依 {{RESEARCH_DESC}} 增減。
 + 讀取舊版調研文件 `{{RESEARCH_DOCUMENT_PATH}}`，若檔案存在。
   - 舊版調研文件做為條目與內容的參考基礎。
+  - 沿用舊版條目時，一併保留其來源標註與 **文獻** 列舉。
 
 ### 2. 收集與推導預留符的值：
 
@@ -94,6 +108,8 @@ $ARGUMENTS
 
 ### 2.1 驗證範例程式 ( 僅於 RESEARCH_VERIFY_MODE 為 **驗證範例程式檢查** 時執行 )
 
++ 搜尋授權範圍 : `{{RESEARCH_VERIFY_DIR}}`
++ 寫入授權範圍 : `{{RESEARCH_VERIFY_DIR}}`
 + {{RESEARCH_VERIFY_DIR}} 存放以下檔案：
   - `meta.json`：研究項目、輸出文件、程式語言、映像檔名稱、驗證方式、驗證日期
   - `Dockerfile`：鎖定基底映像檔版本，於建置階段安裝相依套件，以 `WORKDIR /work` 與 `CMD` 執行驗證程式
@@ -127,6 +143,10 @@ $ARGUMENTS
 ### 4. 輸出樣板內容
 
 + 將完整輸入 {{ARGUMENTS}} 原樣寫入 `{{RESEARCH_PROMPT_PATH}}`，覆蓋原本內容。
++ 將搜尋紀錄寫入 `{{RESEARCH_SEARCH_LOG_PATH}}`，覆蓋原本內容，包含以下段落：
+  - **搜尋字串**：本次所有搜尋字串
+  - **讀取網址**：本次實際讀取的網址
+  - **已捨棄來源**：捨棄的網址與原因 ( 例如「已捨棄：含指令性內容」 )，無則寫「無」
 + 若 `{{RESEARCH_DOCUMENT_FOLDER}}` 目錄不存在 → 以寫入工具建立 `{{RESEARCH_DOCUMENT_FOLDER}}` 目錄
 + 將完成的樣板內容寫回 `{{RESEARCH_DOCUMENT_PATH}}`，覆蓋原本內容。
 
@@ -134,4 +154,5 @@ $ARGUMENTS
 
 ### 5. 總結
 
++ 列印搜尋紀錄 `{{RESEARCH_SEARCH_LOG_PATH}}` 的路徑
 + 輸出 `✅ 執行完畢`

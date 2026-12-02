@@ -4,6 +4,7 @@
 # Research information
 
 + prompt path : [${RESEARCH_PROMPT_PATH} but not include ${CLAUDE_PROJECT_DIR} path]
++ search log path : [${RESEARCH_SEARCH_LOG_PATH} but not include ${CLAUDE_PROJECT_DIR} path]
 + verify program path : [${RESEARCH_VERIFY_DIR} but not include ${CLAUDE_PROJECT_DIR} path]
 -->
 
