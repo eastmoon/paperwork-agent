@@ -3,8 +3,9 @@ name: "{%SKILL_NAME%}"
 description: {%SKILL_DESCRIPTION%}
 allowed-tools: {%SKILL_ALLOWED_TOOLS%}
 user-invocable: true
-disable-model-invocation: false
+disable-model-invocation: {%DISABLE_MODEL_INVOCATION%}
 ---
+<!-- 生成：description 依慣例第 2.1 節撰寫；disable-model-invocation 依慣例第 2.2 節判定為 true 或 false -->
 <!-- 生成：generate 型原型，依輸入產生新文件或覆寫輸出文件；參考來源為 workkit-research -->
 <!-- 生成：XXX_ 換成技能的變數前綴；輸入欄位、職責與步驟依技能描述增刪 -->
 <!-- 生成：allowed-tools 只列步驟實際用到的工具，例：Read, Write, WebSearch, WebFetch -->

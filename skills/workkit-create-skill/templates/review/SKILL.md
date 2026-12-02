@@ -3,8 +3,9 @@ name: "{%SKILL_NAME%}"
 description: {%SKILL_DESCRIPTION%}
 allowed-tools: {%SKILL_ALLOWED_TOOLS%}
 user-invocable: true
-disable-model-invocation: false
+disable-model-invocation: {%DISABLE_MODEL_INVOCATION%}
 ---
+<!-- 生成：description 依慣例第 2.1 節撰寫；disable-model-invocation 依慣例第 2.2 節判定為 true 或 false -->
 <!-- 生成：review 型原型，依審查規則修正指定文件；修正結果先寫入快取，完成審查後覆寫原始文件 -->
 <!-- 生成：快取目錄為本原型的一部分，必定保留；XXX_ 換成技能的變數前綴 -->
 <!-- 生成：allowed-tools 至少為 Read, Write -->

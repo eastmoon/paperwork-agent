@@ -3,8 +3,9 @@ name: "{%SKILL_NAME%}"
 description: {%SKILL_DESCRIPTION%}
 allowed-tools: {%SKILL_ALLOWED_TOOLS%}
 user-invocable: true
-disable-model-invocation: false
+disable-model-invocation: {%DISABLE_MODEL_INVOCATION%}
 ---
+<!-- 生成：description 依慣例第 2.1 節撰寫；disable-model-invocation 依慣例第 2.2 節判定為 true 或 false -->
 <!-- 生成：create 型原型，依技能描述的邏輯執行步驟產出內容，不使用固定樣板、規則文件或檢核清單 -->
 <!-- 生成：參考來源為 workkit-create-relationship-diagram ( 依原則產出 ) 與 workkit-create-skill ( 依參考內容產出 ) -->
 <!-- 生成：XXX_ 換成技能的變數前綴；輸入欄位、原則與步驟依技能描述增刪 -->

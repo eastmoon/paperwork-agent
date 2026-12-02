@@ -1,6 +1,7 @@
 ## {%SKILL_TITLE%}
 
 使用 `/{%SKILL_NAME%}`，{%SKILL_SUMMARY%}
+<!-- 生成：SKILL_SUMMARY 與 description 的用途、時機一致 -->
 
 ```markdown
 /{%SKILL_NAME%}
@@ -11,6 +12,9 @@
 技能使用注意事項：
 
 + 檔案路徑以專案根目錄開始的相對路徑表示，例如 `doc/img`；`./` 開頭、`\` 分隔或專案內的絕對路徑，會自動正規化成同一格式。
+<!-- 生成條件：disable-model-invocation 為 true -->
++ 此技能僅能由使用者以指令叫用，模型不會自行觸發。
+<!-- /生成條件 -->
 + **{%SUBJECT_LABEL%}** 為必要資訊不可為空。
 <!-- 生成：技能依對話內容執行時，說明可直接於對話中提供描述 -->
 + **輸出目錄** {%OUTPUT_DIR_NOTE%}

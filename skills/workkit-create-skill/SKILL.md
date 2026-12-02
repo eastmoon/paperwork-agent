@@ -91,6 +91,8 @@ $ARGUMENTS
   - 步驟：執行順序與每個步驟的產出
   - 輸出：產出的檔案、位置與格式
   - 工具：步驟實際需要的工具
+  - 描述：依慣例第 2.1 節整理用途、時機、前提、寫入與區分；{{SKILL_DESC}} 未提供時機或寫入範圍時，依步驟與輸出整理
+  - 叫用設定：依慣例第 2.2 節判定 `disable-model-invocation`，並記錄判定所依據的條件
 + SKILL_PREFIX : 依慣例第 4.1 節決定的技能變數前綴
 + SKILL_CACHE_MODE : 依慣例第 7.1 節決定是否加入快取目錄，值為 **加入** 或 **不加入**
   - {{SKILL_TYPE}} 為 `review` → **加入**
@@ -139,6 +141,7 @@ $ARGUMENTS
 ### 6. 總結
 
 + 列印技能類型、產出的檔案清單、已加入的需求項目
++ 列印 `description` 與 `disable-model-invocation` 的設定，以及叫用設定判定所依據的條件
 + 若 `${CLAUDE_PROJECT_DIR}/.claude-plugin/plugin.json` 存在 → 讀取其 `skills` 欄位 ( 未設定時為 `skills` )，並以 SKILL_ROOT 的規則正規化
   - 若 {{SKILL_ROOT}} 與該欄位相同 → 提醒使用者調整插件版本號
   - 其餘情況 → 不提醒
