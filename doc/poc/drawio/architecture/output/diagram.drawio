@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="workkit-create-drawio-diagram" type="device">
+  <diagram id="architecture" name="architecture">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="background" value="" style="rounded=0;fillColor=#E6E6E6;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="576.56" height="249" as="geometry" />
+        </mxCell>
+        <mxCell id="group-1" value="用戶端" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;fillOpacity=50;strokeColor=#666666;fontColor=#666666;fontSize=12;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;perimeterSpacing=2;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="10" y="36" width="70" height="98.32" as="geometry" />
+        </mxCell>
+        <mxCell id="icon-1" value="瀏覽器" style="shape=image;html=1;aspect=fixed;imageAspect=0;perimeterSpacing=2;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontColor=#333333;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI1MiIgdmlld0JveD0iMCAwIDY0IDUyIj4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNDgiIHJ4PSI1IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMyRjZEQjUiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yIDdhNSA1IDAgMCAxIDUtNWg1MGE1IDUgMCAwIDEgNSA1djhIMnoiIGZpbGw9IiMyRjZEQjUiLz4KICA8Y2lyY2xlIGN4PSI5IiBjeT0iOSIgcj0iMiIgZmlsbD0iI0ZGRkZGRiIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iOSIgcj0iMiIgZmlsbD0iI0ZGRkZGRiIvPjxjaXJjbGUgY3g9IjIzIiBjeT0iOSIgcj0iMiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxyZWN0IHg9IjEwIiB5PSIyMiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjOURCOUREIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjMxIiB3aWR0aD0iMzAiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiM5REI5REQiLz4KICA8cmVjdCB4PSIxMCIgeT0iNDAiIHdpZHRoPSIzOCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzlEQjlERCIvPgo8L3N2Zz4K;" vertex="1" parent="group-1">
+          <mxGeometry x="10" y="30.69" width="50" height="40.63" as="geometry" />
+        </mxCell>
+        <mxCell id="group-2" value="雲端" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;fillOpacity=50;strokeColor=#666666;fontColor=#666666;fontSize=12;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;perimeterSpacing=2;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="126" y="10" width="300.56" height="229" as="geometry" />
+        </mxCell>
+        <mxCell id="icon-2" value="API 閘道" style="shape=image;html=1;aspect=fixed;imageAspect=0;perimeterSpacing=2;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontColor=#333333;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj4KICA8cG9seWdvbiBwb2ludHM9IjMwLDIgNTQsMTYgNTQsNDQgMzAsNTggNiw0NCA2LDE2IiBmaWxsPSIjN0E0RkI1Ii8+CiAgPHBhdGggZD0iTTE2IDI0aDIybC02LTZNNDQgMzZIMjJsNiA2IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=;" vertex="1" parent="group-2">
+          <mxGeometry x="13.28" y="52" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="group-3" value="後端服務" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;fillOpacity=50;strokeColor=#666666;fontColor=#666666;fontSize=12;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;perimeterSpacing=2;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="group-2">
+          <mxGeometry x="106.56" y="26" width="72" height="193" as="geometry" />
+        </mxCell>
+        <mxCell id="icon-3" value="訂單服務" style="shape=image;html=1;aspect=fixed;imageAspect=0;perimeterSpacing=2;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontColor=#333333;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHJ4PSIxMCIgZmlsbD0iIzJFOEI1NyIvPgogIDxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iNyAzLjIiLz4KICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSI1IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPgo=;" vertex="1" parent="group-3">
+          <mxGeometry x="11" y="26" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="icon-4" value="庫存服務" style="shape=image;html=1;aspect=fixed;imageAspect=0;perimeterSpacing=2;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontColor=#333333;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHJ4PSIxMCIgZmlsbD0iIzJFOEI1NyIvPgogIDxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iNyAzLjIiLz4KICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSI1IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPgo=;" vertex="1" parent="group-3">
+          <mxGeometry x="11" y="116" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="group-4" value="資料層" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;fillOpacity=50;strokeColor=#666666;fontColor=#666666;fontSize=12;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;perimeterSpacing=2;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="group-2">
+          <mxGeometry x="218.56" y="26" width="72" height="193" as="geometry" />
+        </mxCell>
+        <mxCell id="icon-5" value="訊息佇列" style="shape=image;html=1;aspect=fixed;imageAspect=0;perimeterSpacing=2;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontColor=#333333;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI0NCIgdmlld0JveD0iMCAwIDY0IDQ0Ij4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNDMDM5MkIiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjkiIHk9IjEwIiB3aWR0aD0iMTIiIGhlaWdodD0iMjQiIHJ4PSIyIiBmaWxsPSIjQzAzOTJCIi8+CiAgPHJlY3QgeD0iMjYiIHk9IjEwIiB3aWR0aD0iMTIiIGhlaWdodD0iMjQiIHJ4PSIyIiBmaWxsPSIjQzAzOTJCIi8+CiAgPHJlY3QgeD0iNDMiIHk9IjEwIiB3aWR0aD0iMTIiIGhlaWdodD0iMjQiIHJ4PSIyIiBmaWxsPSIjRThBNDlDIi8+Cjwvc3ZnPgo=;" vertex="1" parent="group-4">
+          <mxGeometry x="11" y="33.81" width="50" height="34.38" as="geometry" />
+        </mxCell>
+        <mxCell id="icon-6" value="資料庫" style="shape=image;html=1;aspect=fixed;imageAspect=0;perimeterSpacing=2;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontColor=#333333;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDUyIDYwIj4KICA8cGF0aCBkPSJNMiAxMHY0MGMwIDQuNCAxMC43IDggMjQgOHMyNC0zLjYgMjQtOFYxMCIgZmlsbD0iI0Q5ODIyQiIvPgogIDxlbGxpcHNlIGN4PSIyNiIgY3k9IjEwIiByeD0iMjQiIHJ5PSI4IiBmaWxsPSIjRjBBNDU4Ii8+CiAgPHBhdGggZD0iTTIgMjNjMCA0LjQgMTAuNyA4IDI0IDhzMjQtMy42IDI0LThNMiAzNmMwIDQuNCAxMC43IDggMjQgOHMyNC0zLjYgMjQtOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8L3N2Zz4K;" vertex="1" parent="group-4">
+          <mxGeometry x="14.33" y="116" width="43.33" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="box-1" value="每日備份至異地" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;perimeterSpacing=2;" vertex="1" parent="1">
+          <mxGeometry x="466.56" y="152" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="link-1" value="HTTPS&lt;br&gt;請求" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=2;html=1;endArrow=classic;endFill=1;endSize=4;startArrow=none;strokeColor=#333333;fontColor=#333333;fontSize=12;labelBackgroundColor=#E6E6E6;exitX=1;exitY=0.444;exitDx=0;exitDy=0;entryX=0;entryY=0.4537;entryDx=0;entryDy=0;sourcePortConstraint=east;targetPortConstraint=west;" edge="1" parent="1" source="icon-1" target="icon-2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-2" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-2" value="回應" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=2;html=1;endArrow=classic;endFill=1;endSize=4;startArrow=none;strokeColor=#333333;fontColor=#333333;fontSize=12;labelBackgroundColor=#E6E6E6;exitX=0;exitY=0.5463;exitDx=0;exitDy=0;entryX=1;entryY=0.556;entryDx=0;entryDy=0;sourcePortConstraint=west;targetPortConstraint=east;" edge="1" parent="1" source="icon-2" target="icon-1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-1.28" y="9.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=2;html=1;endArrow=classic;endFill=1;endSize=4;startArrow=none;strokeColor=#333333;fontColor=#333333;fontSize=12;labelBackgroundColor=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;sourcePortConstraint=east;targetPortConstraint=west;" edge="1" parent="1" source="icon-2" target="icon-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=2;html=1;endArrow=classic;endFill=1;endSize=4;startArrow=none;strokeColor=#333333;fontColor=#333333;fontSize=12;labelBackgroundColor=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;sourcePortConstraint=east;targetPortConstraint=west;" edge="1" parent="1" source="icon-2" target="icon-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="206.36" y="87" />
+              <mxPoint x="206.36" y="177" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-5" value="發布&lt;br&gt;事件" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=2;html=1;endArrow=classic;endFill=1;endSize=4;startArrow=none;strokeColor=#333333;fontColor=#333333;fontSize=12;labelBackgroundColor=#F3F3F3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3697;entryDx=0;entryDy=0;sourcePortConstraint=east;targetPortConstraint=west;" edge="1" parent="1" source="icon-3" target="icon-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="312.96" y="87" />
+              <mxPoint x="312.96" y="82" />
+            </Array>
+            <mxPoint x="6.2" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-6" value="訂閱&lt;br&gt;事件" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=2;html=1;endArrow=classic;endFill=1;endSize=4;startArrow=none;strokeColor=#333333;fontColor=#333333;fontSize=12;labelBackgroundColor=#F3F3F3;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.4074;entryDx=0;entryDy=0;sourcePortConstraint=west;targetPortConstraint=east;" edge="1" parent="1" source="icon-5" target="icon-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="336.16" y="87" />
+              <mxPoint x="336.16" y="172" />
+            </Array>
+            <mxPoint x="-11.6" y="-12.1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=2;html=1;endArrow=classic;endFill=1;endSize=4;startArrow=classic;startFill=1;startSize=4;strokeColor=#333333;fontColor=#333333;fontSize=12;labelBackgroundColor=none;exitX=1;exitY=0.5926;exitDx=0;exitDy=0;entryX=0;entryY=0.4074;entryDx=0;entryDy=0;sourcePortConstraint=east;targetPortConstraint=west;" edge="1" parent="1" source="icon-3" target="icon-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="347.69" y="92" />
+              <mxPoint x="347.69" y="172" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=2;html=1;endArrow=classic;endFill=1;endSize=4;startArrow=classic;startFill=1;startSize=4;strokeColor=#333333;fontColor=#333333;fontSize=12;labelBackgroundColor=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;sourcePortConstraint=east;targetPortConstraint=west;" edge="1" parent="1" source="icon-4" target="icon-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-9" value="同步" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=2;html=1;endArrow=classic;endFill=1;endSize=4;startArrow=classic;startFill=1;startSize=4;strokeColor=#333333;fontColor=#333333;fontSize=12;labelBackgroundColor=#F9F9F9;exitX=0.5;exitY=1;exitDx=0;exitDy=17;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;sourcePortConstraint=south;targetPortConstraint=north;" edge="1" parent="1" source="icon-3" target="icon-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="14" y="-0.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=2;html=1;endArrow=classic;endFill=1;endSize=4;startArrow=none;strokeColor=#333333;fontColor=#333333;fontSize=12;labelBackgroundColor=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;sourcePortConstraint=east;targetPortConstraint=west;" edge="1" parent="1" source="icon-6" target="box-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
