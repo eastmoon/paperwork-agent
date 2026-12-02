@@ -39,6 +39,7 @@ $ARGUMENTS
 + SKILL_DIR : `{{SKILL_ROOT}}/{{SKILL_NAME}}`
 + SKILL_CONVENTIONS_PATH : `${CLAUDE_SKILL_DIR}/references/conventions.md`
 + SKILL_TEMPLATE_DIR : `${CLAUDE_SKILL_DIR}/templates/{{SKILL_TYPE}}`
++ SKILL_GUARD_DIR : `{{SKILL_ROOT}}` 的上層目錄下的 `rules` 目錄，存放技能所在插件提供的防幻覺規範檔；{{SKILL_ROOT}} 沒有上層目錄時為 `rules`，例：`skills` → `rules`、`.claude/skills` → `.claude/rules`
 
 ---
 
@@ -98,6 +99,12 @@ $ARGUMENTS
   - {{SKILL_TYPE}} 為 `review` → **加入**
   - 技能操作會產生程式碼或大量讀取 ( 定義見慣例 7.1 ) → 詢問使用者是否於 `.claude/cache/{{SKILL_NAME}}` 建立快取目錄
   - 其餘情況 → **不加入**
++ SKILL_GUARD_MODE : 偵測技能是否需要防幻覺規範，值為 **研究版**、**通用版** 或 **不需要**，並記錄判定所依據的條件；依序判定，符合第一條即採用：
+  1. 技能依對話內容執行，或處理的文件本身為提示詞 ( 例如審查或生成技能 ) → **不需要**；規範的「上下文」不含先前對話，且提示詞中的角色設定與指令句會觸發安全防護原則而拒答
+  2. 技能步驟包含網路搜尋 → **研究版**
+  3. 技能產出依輸入文件或資料整理的事實陳述 ( 例如摘要、紀要、報告 ) → **通用版**
+  4. 其餘 → **不需要**
+  - 本項僅偵測並於總結提出建議，不修改技能內容
 + {{SKILL_TYPE}} 為 `create` 時：
   - 由 {{SKILL_DESC}} 整理產出內容必須符合的原則，以及執行邏輯 ( 步驟順序、每個步驟依據的原則與產出 )
   - 依慣例 7.7 判斷是否加入參考內容；加入時規劃各參考檔案的主題、內容範圍與讀取時機
@@ -141,6 +148,13 @@ $ARGUMENTS
 ### 6. 總結
 
 + 列印技能類型、產出的檔案清單、已加入的需求項目
++ 列印防幻覺規範的偵測結果 {{SKILL_GUARD_MODE}}，以及判定所依據的條件
+  - **研究版** → 規範檔為 `{{SKILL_GUARD_DIR}}/reduce-hallucination-for-research.md`
+  - **通用版** → 規範檔為 `{{SKILL_GUARD_DIR}}/reduce-hallucination.md`
+  - 以 `Glob` 比對規範檔路徑確認是否存在，不讀取規範檔內容
+  - 規範檔已存在 → 列印規範檔路徑，並註明規範檔已存在
+  - 規範檔不存在 → 列印建議：於規範檔路徑添加該版本的防幻覺規範檔
+  - **不需要** → 不列印規範檔建議
 + 列印 `description` 與 `disable-model-invocation` 的設定，以及叫用設定判定所依據的條件
 + 若 `${CLAUDE_PROJECT_DIR}/.claude-plugin/plugin.json` 存在 → 讀取其 `skills` 欄位 ( 未設定時為 `skills` )，並以 SKILL_ROOT 的規則正規化
   - 若 {{SKILL_ROOT}} 與該欄位相同 → 提醒使用者調整插件版本號
